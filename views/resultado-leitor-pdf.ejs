@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultado da Busca</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="/">ContabXML</a>
+            <div>
+                <a href="/gerar-recibo">Gerar Recibo</a>
+                <a href="/gerar-xml">Gerador de XML</a>
+                <a href="/leitor-inpi">Leitor INPI</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Resultado da Busca</h1>
+            <div class="info">
+                <p>Palavra pesquisada: <strong><%= palavra %></strong></p>
+                <p>Total encontrado: <strong><%= total %></strong></p>
+            </div>
+
+            <h2>Páginas Encontradas</h2>
+            <% if (paginas.length > 0) { %>
+                <ul>
+                    <% paginas.forEach(p => { %>
+                        <li>Página <%= p.pagina %> — <%= p.ocorrencias %> ocorrência(s)</li>
+                    <% }) %>
+                </ul>
+            <% } else { %>
+                <p>Nenhuma ocorrência encontrada.</p>
+            <% } %>
+
+            <a class="link" href="/leitor-inpi">← Nova busca</a>
+        </div>
+    </div>
+</body>
+
+</html>

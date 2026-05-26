@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerar Recibo</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="/">ContabXML</a>
+            <div>
+                <a href="/gerar-recibo">Gerar Recibo</a>
+                <a href="/gerar-xml">Gerador de XML</a>
+                <a href="/leitor-inpi">Leitor INPI</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Gerador de Recibo</h1>
+            <form action="/gerar" method="POST">
+                <div class="field">
+                    <label for="cliente">Cliente</label>
+                    <input type="text" id="cliente" name="cliente" placeholder="Nome do cliente" required />
+                </div>
+
+                <div class="field">
+                    <label for="valor">Valor</label>
+                    <input type="number" step="0.01" id="valor" name="valor" placeholder="0,00" required />
+                </div>
+
+                <div class="field">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" placeholder="Descrição do serviço ou produto"></textarea>
+                </div>
+
+                <button type="submit">Gerar Recibo</button>
+            </form>
+
+            <a class="link" href="/historico">Ver histórico de recibos →</a>
+        </div>
+    </div>
+</body>
+
+</html>

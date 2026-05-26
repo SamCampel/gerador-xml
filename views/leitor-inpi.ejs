@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitor de PDF</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="/">ContabXML</a>
+            <div>
+                <a href="/gerar-recibo">Gerar Recibo</a>
+                <a href="/gerar-xml">Gerador de XML</a>
+                <a href="/leitor-inpi">Leitor INPI</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Buscar Palavra no PDF</h1>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <div class="field">
+                    <label for="pdf">Arquivo PDF</label>
+                    <input type="file" id="pdf" name="pdf" accept="application/pdf" required />
+                </div>
+                <div class="field">
+                    <label for="palavra">Palavra</label>
+                    <input type="text" id="palavra" name="palavra" placeholder="Digite a palavra" required />
+                </div>
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

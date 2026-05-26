@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histórico de Recibos</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="/">ContabXML</a>
+            <div>
+                <a href="/gerar-recibo">Gerar Recibo</a>
+                <a href="/gerar-xml">Gerador de XML</a>
+                <a href="/leitor-inpi">Leitor INPI</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Histórico de Recibos</h1>
+            <hr />
+            <p class="section-label">Recibos emitidos</p>
+
+            <% recibos.forEach(recibo => { %>
+                <div class="recibo">
+                    <div class="recibo-header">
+                        <div class="recibo-icon">🧾</div>
+                        <div>
+                            <div class="recibo-title"><%= recibo.cliente %></div>
+                            <div class="recibo-meta">Recibo Nº <%= recibo.id %> · <%= recibo.data %></div>
+                        </div>
+                    </div>
+                    <p>R$ <%= Number(recibo.valor).toFixed(2) %></p>
+                    <div class="recibo-actions">
+                        <a class="pdf-btn" href="/recibos/recibo-<%= recibo.id %>.pdf" target="_blank">📄 Baixar PDF</a>
+                        <a class="delete-btn" href="/deletar/<%= recibo.id %>" onclick="return confirm('Deseja excluir este recibo?')">Excluir</a>
+                    </div>
+                </div>
+            <% }) %>
+
+            <a class="link" href="/">← Voltar ao início</a>
+        </div>
+    </div>
+</body>
+
+</html>
