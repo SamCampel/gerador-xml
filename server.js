@@ -137,8 +137,8 @@ app.get("/deletar/:id", (req, res) => {
     });
 });
 
-app.get("/leitor-inpi", (req, res) => {
-    res.render("leitor-inpi");
+app.get("/leitor-pdf", (req, res) => {
+    res.render("leitor-pdf");
 });
 
 app.post("/upload", upload.single("pdf"), async (req, res) => {
@@ -147,7 +147,7 @@ app.post("/upload", upload.single("pdf"), async (req, res) => {
     }
 
     try {
-        const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.js");
+        const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
         const palavra = req.body.palavra.toLowerCase();
         const dataBuffer = new Uint8Array(fs.readFileSync(req.file.path));
 

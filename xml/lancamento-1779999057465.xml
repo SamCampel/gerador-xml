@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<lancamento>
+  <empresa>empresa x</empresa>
+  <cnpj>00111222000123</cnpj>
+  <cliente>cliente 1</cliente>
+  <valor>1000</valor>
+  <categoria>Serviços</categoria>
+  <data>2026-05-28</data>
+</lancamento>
