@@ -1,0 +1,13 @@
+# Dependências (recriadas com npm ci a partir do package-lock.json)
+node_modules/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Build, logs e sistema
+dist/
+build/
+*.log
+.DS_Store
